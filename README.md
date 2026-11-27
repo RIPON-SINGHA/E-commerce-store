@@ -1,16 +1,40 @@
-# React + Vite
+# E-commerce Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A frontend e-commerce storefront built with React, using the [DummyJSON](https://dummyjson.com) API for products, categories, search and login.
 
-Currently, two official plugins are available:
+This project's solely purpose is to give me experience of the real app development and to teach me react and more JS as i keep building the app.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This is only frontend app to learn frontend with one single app / project.
 
-## React Compiler
+**Live site:** https://e-commerce-store-swart.vercel.app/
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> Work in progress. Features are being added phase by phase.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Planned (v1.0)
+
+- [ ] Home page with product rows by category
+- [ ] Products page with search, category filter, price and rating filters, sort, and pagination
+- [ ] Product details page with image gallery and related products
+- [ ] Cart: add, remove, change quantity, totals (saved in localStorage)
+- [ ] Wishlist (saved in localStorage)
+- [ ] User login with DummyJSON auth
+- [ ] Protected checkout with form validation
+- [ ] Order success page and order history
+- [ ] Responsive design for mobile, tablet and desktop
+- [ ] Dark mode
+
+### Nice to have
+
+- [ ] Suggested products
+- [ ] Zoom on hover for product images
+- [ ] Grid / list view toggle
+
+## Tech Stack
+
+- **React** (with Vite)
+- **React Router** for page routing
+- **DummyJSON API** for product and auth data
+- **CSS** with custom properties (variables) for theming
+- **Vercel** for deployment
