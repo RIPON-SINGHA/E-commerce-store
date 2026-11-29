@@ -13,17 +13,9 @@
     --site-sub-text-color: #111111dc;
 }
 
-h1 {
-    color: var(--site-main-text-color);
-}
-
-h3 {
-    color: var(--site-sub-text-color);
-
-}
 
 #root {
-    height: 100vh;
+    min-height: 100vh;
     background-color: var(--site-background);
     display: flex;
     flex-direction: column;
@@ -49,4 +41,8 @@ div {
     font-size: 3rem;
     font-weight: 700;
     color: var(--site-main-text-color);
+}
+
+.app-main-content {
+    flex: 1
 }
