@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64" fill="none" role="img" aria-labelledby="cartly-logo-title">
+  <title id="cartly-logo-title">Cartly E-Commerce Logo</title>
+  
+  
+  <rect x="4" y="8" width="48" height="48" rx="12" fill="#0496FF" />
+  
+  
+  <path d="M15 21H19.5L22.8 36.5C23.1 37.9 24.3 39 25.8 39H37.5C38.9 39 40.1 38.1 40.4 36.7L42.5 27H21" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  
+  
+  <circle cx="25.5" cy="44.5" r="2.5" fill="#FFFFFF" />
+  <circle cx="37.5" cy="44.5" r="2.5" fill="#FFFFFF" />
+
+  
+  <circle cx="41" cy="19" r="3" fill="#FFBC42" />
+
+  
+  <text x="64" y="42" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.8" fill="#111827">
+    Cart<tspan fill="#0496FF">ly</tspan>
+  </text>
+</svg>
