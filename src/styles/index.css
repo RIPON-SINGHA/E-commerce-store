@@ -11,6 +11,7 @@
     --site-secondary: #ffffff;
     --site-main-text-color: #000000;
     --site-sub-text-color: #111111dc;
+    font-family: sans-serif;
 }
 
 
@@ -21,33 +22,11 @@
     flex-direction: column;
 }
 
-div {
-    flex: 3;
-}
-
-.div1 {
-    background-color: var(--site-background);
-    font-size: 3rem;
-    font-weight: 700;
-    color: #111111dc
-}
-
-.div2 {
-    background-color: var(--site-secondary);
-}
-
-.div0 {
-    background-color: var(--site-primary);
-    font-size: 3rem;
-    font-weight: 700;
-    color: var(--site-main-text-color);
-}
-
 .app-main-content {
     flex: 1;
 }
 
-.visually-hidden{
+.visually-hidden {
     position: absolute;
     height: 1px;
     width: 1px;
@@ -56,8 +35,87 @@ div {
     white-space: nowrap;
 }
 
+a {
+    text-decoration: none;
+    color: inherit
+}
+
+.site-logo {
+    grid-area: site-logo;
+
+
+}
+
+.search-form {
+    grid-area: search-form;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.store-navbar {
+    grid-area: account-navbar;
+    display: flex;
+    align-items: center;
+}
+
+.orders {
+    grid-area: orders;
+    justify-self: end;
+}
+
+.category-nav {
+    grid-area: category-nav;
+}
+
 .app-header {
     display: grid;
-    grid-template-areas: "site-logo orders account" "search search search" "categories"
+    grid-template-areas: "site-logo orders account-navbar" "search-form search-form search-form" "category-nav category-nav category-nav";
+    grid-template-columns: 1fr auto auto;
+    padding: 10px;
+    background-color: red;
+    gap: 10px
+}
 
+.account-links {
+    display: flex;
+    list-style: none;
+    gap: 20px
+}
+
+.category-list {
+    list-style: none;
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+}
+
+#product-search {
+    padding: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    outline: none;
+    border-radius: 10px;
+    border: none;
+    width: 80%;
+}
+
+.submit-query-btn {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+.login-btn {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+@media (min-width: 768px) {
+    .app-header {
+        grid-template-areas: "site-logo search-form account-navbar" "category-nav category-nav orders";
+        grid-template-columns: auto 1fr;
+    }
 }

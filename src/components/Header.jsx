@@ -2,15 +2,18 @@ import { Link } from "react-router";
 import cartIcon from "../assets/shopping-cart-icon.svg";
 import wishlistIcon from "../assets/wishlist-icon.svg";
 import logo from "../assets/site-logo+name.svg";
+import loginAvatar from "../assets/login-avatar.svg"
 
 function Header() {
     return (
         <header className="app-header" >
-            <Link to="/" grid-area="site-logo">
-                <img src={logo} alt="site-logo" />
+            <Link to="/" className="site-logo">
+                <img src={logo} alt="site-home" className="logo"/> 
             </Link>
 
-            <form grid-area="search">
+          
+
+            <form className="search-form">
                 <label htmlFor="product-search" className="visually-hidden">
                     Search your product
                 </label>
@@ -26,36 +29,39 @@ function Header() {
                 </button>
             </form>
 
-            <nav className="store-navbar" aria-label="Account" grid-area="account">
-                <ul>
+            <nav className="store-navbar" aria-label="Account">
+                <ul className="account-links">
                     <li>
-                        <Link to="/cart">
+                        <Link to="/cart" className="cart-button">
                             <img src={cartIcon} alt="cart" height={30} width={30} />
                         </Link>
                     </li>
 
                     <li>
-                        <Link to="/wishlist">
+                        <Link to="/wishlist" className="wishlist-btn">
                             <img src={wishlistIcon} alt="wishlist" height={30} width={30} />
                         </Link>
                     </li>
 
                     <li>
-                        <Link to="/login">Login</Link>
+                        <Link to="/login" className="login-btn">
+                            <img src={loginAvatar} alt="login" height={30} width={30}/>
+                            <span>Login</span> 
+                        </Link>
                     </li>
                 </ul>
             </nav>
 
-            <Link to="/orders" grid-area="orders">Orders</Link>
+            <Link to="/orders" className="orders">Orders</Link>
 
-            <nav className="category-nav" aria-label="Categories" grid-area="categories">
+            <nav className="category-nav" aria-label="Categories">
                 <ul className="category-list">
                     <li>
                         <Link to="/products?category=beauty">Beauty</Link>
                     </li>
 
                     <li>
-                        <Link to="/products?category=frangrance">Frangrance</Link>
+                        <Link to="/products?category=fragrances">Fragrances</Link>
                     </li>
 
                     <li>
@@ -69,6 +75,7 @@ function Header() {
                     <li>
                         <Link to="/products?category=electronics">Electronics</Link>
                     </li>
+                    
                 </ul>
             </nav>
         </header>
