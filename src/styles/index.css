@@ -14,8 +14,8 @@
     font-family: sans-serif;
 }
 
-
 #root {
+    min-width: 100vh;
     min-height: 100vh;
     background-color: var(--site-background);
     display: flex;
@@ -42,16 +42,14 @@ a {
 
 .site-logo {
     grid-area: site-logo;
-
-
 }
 
 .search-form {
     grid-area: search-form;
     display: flex;
-    justify-content: center;
-    align-items: center;
     gap: 5px;
+    width: 100%;
+    align-items: center;
 }
 
 .store-navbar {
@@ -63,6 +61,7 @@ a {
 .orders {
     grid-area: orders;
     justify-self: end;
+    align-self: center;
 }
 
 .category-nav {
@@ -75,7 +74,7 @@ a {
     grid-template-columns: 1fr auto auto;
     padding: 10px;
     background-color: red;
-    gap: 10px
+    gap: 20px;
 }
 
 .account-links {
@@ -89,6 +88,11 @@ a {
     display: flex;
     overflow-x: auto;
     gap: 15px;
+    white-space: nowrap;
+}
+
+.category-list li {
+    flex-shrink: 0;
 }
 
 #product-search {
@@ -98,7 +102,8 @@ a {
     outline: none;
     border-radius: 10px;
     border: none;
-    width: 80%;
+    flex: 1;
+    min-width: 0;
 }
 
 .submit-query-btn {
@@ -113,9 +118,14 @@ a {
     font-weight: 500;
 }
 
+.logo {
+    height: auto;
+    width: 240px;
+}
+
 @media (min-width: 768px) {
     .app-header {
         grid-template-areas: "site-logo search-form account-navbar" "category-nav category-nav orders";
-        grid-template-columns: auto 1fr;
+        grid-template-columns: auto minmax(0, 1fr) auto;
     }
 }
