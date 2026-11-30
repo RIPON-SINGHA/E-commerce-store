@@ -11,15 +11,21 @@
     --site-secondary: #ffffff;
     --site-main-text-color: #000000;
     --site-sub-text-color: #111111dc;
-    font-family: sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
 #root {
-    min-width: 100vh;
-    min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--site-background);
     display: flex;
     flex-direction: column;
+}
+
+input,
+button,
+textarea,
+select {
+    font-family: inherit;
 }
 
 .app-main-content {
@@ -42,6 +48,7 @@ a {
 
 .site-logo {
     grid-area: site-logo;
+    min-width: 0;
 }
 
 .search-form {
@@ -66,6 +73,7 @@ a {
 
 .category-nav {
     grid-area: category-nav;
+    min-width: 0;
 }
 
 .app-header {
@@ -74,13 +82,14 @@ a {
     grid-template-columns: 1fr auto auto;
     padding: 10px;
     background-color: red;
-    gap: 20px;
+    gap: 12px 10px;
 }
 
 .account-links {
     display: flex;
+    align-items: center;
     list-style: none;
-    gap: 20px
+    gap: 12px
 }
 
 .category-list {
@@ -120,12 +129,22 @@ a {
 
 .logo {
     height: auto;
-    width: 240px;
+    width: 100%;
+    max-width: 140px;
+    display: block;
 }
 
 @media (min-width: 768px) {
     .app-header {
         grid-template-areas: "site-logo search-form account-navbar" "category-nav category-nav orders";
         grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .logo {
+        max-width: 240px;
+    }
+
+    .account-links {
+        gap: 20px;
     }
 }
