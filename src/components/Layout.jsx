@@ -6,7 +6,7 @@ function Layout() {
         <>  
             <Header/>
 
-            <main className="app-main-content">This is main content
+            <main className="app-main-content">
                 <Outlet/>
             </main>
             

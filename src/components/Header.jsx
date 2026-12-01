@@ -73,7 +73,7 @@ function Header() {
                     </li>
 
                     <li>
-                        <Link to="/products?category=electronics">Electronics</Link>
+                        <Link to="/products?category=smartphones">Smartphones</Link>
                     </li>
                     
                 </ul>
