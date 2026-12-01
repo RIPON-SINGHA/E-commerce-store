@@ -57,6 +57,7 @@ a {
     gap: 5px;
     width: 100%;
     align-items: center;
+    min-width: 0;
 }
 
 .store-navbar {
@@ -132,6 +133,10 @@ a {
     width: 100%;
     max-width: 140px;
     display: block;
+}
+
+#product-search:focus-visible{
+    border: 2px solid black;
 }
 
 @media (min-width: 768px) {
