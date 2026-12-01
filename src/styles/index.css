@@ -139,6 +139,82 @@ a {
     border: 2px solid black;
 }
 
+.product-browse-panel {
+    list-style: none;
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.product-instance {
+    min-height: 0;
+    min-width: 0;
+}
+
+.product-wrapper, .product-image {
+    width: 100%;
+}
+
+.product-wrapper {
+    height: 100%;
+    position: relative;
+    background-color: white;
+    border-radius: 15px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.product-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.product-rating {
+    align-self: center;
+}
+
+.product-price {
+    font-weight: 600;
+}
+
+.add-to-wishlist-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border-radius: 50%;
+    padding: 10px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    margin-top: auto;
+}
+
+.product-title {
+    line-clamp: 2;
+}
+
+.page-title {
+    padding: 0px 20px;
+}
+
 @media (min-width: 768px) {
     .app-header {
         grid-template-areas: "site-logo search-form account-navbar" "category-nav category-nav orders";
@@ -151,5 +227,15 @@ a {
 
     .account-links {
         gap: 20px;
+    }
+
+    .product-browse-panel {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .product-browse-panel {
+        grid-template-columns: repeat(5, 1fr);
     }
 }

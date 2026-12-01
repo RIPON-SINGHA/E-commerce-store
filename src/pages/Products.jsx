@@ -55,9 +55,9 @@ export default function Products() {
         productPageContent = <p>No Products found</p>;
     } else {
         productPageContent = (
-            <ul>
+            <ul className="product-browse-panel">
                 {products.map((product) => (
-                    <li key={product.id}>
+                    <li key={product.id} className="product-instance">
                         <ProductCard product={product} />
                     </li>
                 ))}
@@ -67,7 +67,7 @@ export default function Products() {
 
     return (
         <>
-            <h1>{searchCategory ? `Products: ${searchCategory}` : "Products"}</h1>
+            <h1 className="page-title">{searchCategory ? `Products: ${searchCategory}` : "Products"}</h1>
             {productPageContent}
         </>
     );
