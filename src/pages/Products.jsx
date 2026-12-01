@@ -1,6 +1,74 @@
-import {API_BASE_URL} from "../utils/api.js"
+import { API_BASE_URL } from "../utils/api.js";
+import { useState, useEffect } from "react";
+import ProductCard from "../components/ProductCard.jsx";
+import { useSearchParams } from "react-router";
 
 export default function Products() {
-    console.log(API_BASE_URL)
-    return <h1>Products page</h1>
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [searchParams] = useSearchParams();
+
+    const searchCategory = searchParams.get("category");
+
+    useEffect(() => {
+        async function fetchProducts() {
+            setLoading(true);
+            setError(null);
+
+            const queryURL = searchCategory
+                ? `${API_BASE_URL}/products/category/${searchCategory}`
+                : `${API_BASE_URL}/products`;
+
+            try {
+                const response = await fetch(queryURL);
+
+                if (!response.ok) {
+                    throw new Error("Some issues occurred please try again later!");
+                }
+
+                const data = await response.json();
+                const fetchedProducts = data.products;
+
+                if (!Array.isArray(fetchedProducts)) {
+                    throw new Error("Server could not handle the proper data.");
+                }
+
+                setProducts(fetchedProducts);
+            } catch (err) {
+                setError("Couldn't load products. Please try again later.");
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        }
+        fetchProducts();
+    }, [searchCategory]);
+
+    let productPageContent;
+
+    if (loading) {
+        productPageContent = <p>Data is loading</p>;
+    } else if (error) {
+        productPageContent = <p>{error}</p>;
+    } else if (products.length === 0) {
+        productPageContent = <p>No Products found</p>;
+    } else {
+        productPageContent = (
+            <ul>
+                {products.map((product) => (
+                    <li key={product.id}>
+                        <ProductCard product={product} />
+                    </li>
+                ))}
+            </ul>
+        );
+    }
+
+    return (
+        <>
+            <h1>{searchCategory ? `Products: ${searchCategory}` : "Products"}</h1>
+            {productPageContent}
+        </>
+    );
 }
