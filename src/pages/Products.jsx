@@ -2,6 +2,7 @@ import { API_BASE_URL } from "../utils/api.js";
 import { useState, useEffect } from "react";
 import ProductCard from "../components/ProductCard.jsx";
 import { useSearchParams } from "react-router";
+import ProductCardSkeleton from "../components/ProductCardSkeleton.jsx";
 
 export default function Products() {
     const [products, setProducts] = useState([]);
@@ -48,7 +49,18 @@ export default function Products() {
     let productPageContent;
 
     if (loading) {
-        productPageContent = <p>Data is loading</p>;
+        productPageContent = (
+            <>
+                <p className="visually-hidden" role="status">Loading Products</p>
+                <ul className="product-browse-panel">
+                    {Array.from({ length: 10 }).map((_, index) => (
+                        <li key={index} className="product-instance">
+                            <ProductCardSkeleton />
+                        </li>
+                    ))}
+                </ul>
+            </>
+        );
     } else if (error) {
         productPageContent = <p>{error}</p>;
     } else if (products.length === 0) {
@@ -67,7 +79,9 @@ export default function Products() {
 
     return (
         <>
-            <h1 className="page-title">{searchCategory ? `Products: ${searchCategory}` : "Products"}</h1>
+            <h1 className="page-title">
+                {searchCategory ? `Products: ${searchCategory}` : "Products"}
+            </h1>
             {productPageContent}
         </>
     );
