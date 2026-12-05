@@ -32,7 +32,7 @@ export default function Products() {
                 const fetchedProducts = data.products;
 
                 if (!Array.isArray(fetchedProducts)) {
-                    throw new Error("Server could not handle the proper data.");
+                    throw new Error("Server could not hand the proper data.");
                 }
 
                 setProducts(fetchedProducts);
@@ -79,9 +79,15 @@ export default function Products() {
 
     return (
         <>
+        <div className="product-page-header">
             <h1 className="page-title">
                 {searchCategory ? `Products: ${searchCategory}` : "Products"}
             </h1>
+
+            <button className="sort-product-btn products-help-btn">Sort</button>
+            <button className="filter-products-btn products-help-btn">Filter</button>
+        </div>
+            
             {productPageContent}
         </>
     );
