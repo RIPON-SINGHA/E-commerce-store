@@ -21,7 +21,7 @@ export default function Products() {
             let queryURL;
 
             if (searchQuery) {
-                queryURL = `${API_BASE_URL}/products/search?q=${searchQuery}`;
+                queryURL = `${API_BASE_URL}/products/search?q=${encodeURIComponent(searchQuery)}`;
             } else if (searchCategory) {
                 queryURL = `${API_BASE_URL}/products/category/${searchCategory}`;
             } else {

@@ -100,6 +100,8 @@ a {
     overflow-x: auto;
     gap: 15px;
     white-space: nowrap;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
 }
 
 .category-list li {

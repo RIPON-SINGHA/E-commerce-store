@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import { useState, UseEffect, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { API_BASE_URL } from "../utils/api";
 
-export default function TopRatedrRoducts() {
+export default function TopRatedProducts() {
     const [products, setProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -17,20 +17,20 @@ export default function TopRatedrRoducts() {
                 );
 
                 if (!response.ok) {
-                    throw new Error("Some issues occured. data couldn't load properly.");
+                    throw new Error("Some issues occurred. data couldn't load properly.");
                 }
 
                 const data = await response.json();
                 const topRatedProducts = data.products;
 
                 if (!Array.isArray(topRatedProducts)) {
-                    throw new Error("Server could not hand the proper data");
+                    throw new Error("Server could not handle the proper data");
                 }
 
                 setProducts(topRatedProducts);
             } catch (err) {
-                setError(err.message);
-                console.log("som errors occured. please try again later.");
+                setError("some issues occurred. please try again later");
+                console.log(err.message);
             } finally {
                 setIsLoading(false);
             }
@@ -52,11 +52,12 @@ export default function TopRatedrRoducts() {
                 <div className="top-rated-product-list-container">
                     {products.map((prod) => (
                         <li key={prod.id} className="top-rated-product-card">
-                            <Link to={`products/${prod.id}`} className="product-link">
+                            <Link to={`/products/${prod.id}`} className="product-link">
                                 <img
                                     src={prod.thumbnail}
                                     alt={prod.title}
                                     className="top-rated-product-poster"
+                                    loading="lazy"
                                 />
                             </Link>
                         </li>

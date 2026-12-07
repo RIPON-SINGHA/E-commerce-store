@@ -1,10 +1,10 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import cartIcon from "../assets/shopping-cart-icon.svg";
 import wishlistIcon from "../assets/wishlist-icon.svg";
 import logo from "../assets/site-logo+name.svg";
 import loginAvatar from "../assets/login-avatar.svg";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import CatNav from "../components/CatNav.jsx"
 function Header() {
     const [inputText, setInputText] = useState("");
     const navigate = useNavigate()
@@ -67,29 +67,8 @@ function Header() {
                 Orders
             </Link>
 
-            <nav className="category-nav" aria-label="Categories">
-                <ul className="category-list">
-                    <li>
-                        <Link to="/products?category=beauty">Beauty</Link>
-                    </li>
+            <CatNav/>
 
-                    <li>
-                        <Link to="/products?category=fragrances">Fragrances</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/products?category=furniture">Furniture</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/products?category=groceries">Groceries</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/products?category=smartphones">Smartphones</Link>
-                    </li>
-                </ul>
-            </nav>
         </header>
     );
 }

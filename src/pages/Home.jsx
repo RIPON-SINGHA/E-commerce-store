@@ -1,6 +1,5 @@
 import ProductCatBox from "../components/HomeProductCategoryBox.jsx";
 import TopRatedProduct from "../components/TopRatedProducts.jsx"
-import { useState, useEffect } from "react";
 export default function Home() {
     const chosenCategory = [
         { slug: "beauty", name: "Beauty" },
