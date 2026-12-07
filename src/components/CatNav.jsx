@@ -28,6 +28,7 @@ export default function CatNav() {
                 }
 
                 setCategories(allCategories);
+                
             } catch (err) {
                 setError("Some issues occurred while fetching categories. Please try again later.");
                 console.log(err.message);

@@ -4,16 +4,16 @@ import wishlistIcon from "../assets/wishlist-icon.svg";
 import logo from "../assets/site-logo+name.svg";
 import loginAvatar from "../assets/login-avatar.svg";
 import { useState } from "react";
-import CatNav from "../components/CatNav.jsx"
+import CatNav from "../components/CatNav.jsx";
 function Header() {
     const [inputText, setInputText] = useState("");
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
     const handleSearch = (e) => {
         e.preventDefault();
         if (!inputText.trim()) return;
 
-        navigate(`/products?search=${encodeURIComponent(inputText.trim())}`)
+        navigate(`/products?search=${encodeURIComponent(inputText.trim())}`);
     };
 
     return (
@@ -67,8 +67,7 @@ function Header() {
                 Orders
             </Link>
 
-            <CatNav/>
-
+            <CatNav />
         </header>
     );
 }
