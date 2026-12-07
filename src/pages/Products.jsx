@@ -11,15 +11,22 @@ export default function Products() {
     const [searchParams] = useSearchParams();
 
     const searchCategory = searchParams.get("category");
+    const searchQuery = searchParams.get("search");
 
     useEffect(() => {
         async function fetchProducts() {
             setLoading(true);
             setError(null);
 
-            const queryURL = searchCategory
-                ? `${API_BASE_URL}/products/category/${searchCategory}`
-                : `${API_BASE_URL}/products`;
+            let queryURL;
+
+            if (searchQuery) {
+                queryURL = `${API_BASE_URL}/products/search?q=${searchQuery}`;
+            } else if (searchCategory) {
+                queryURL = `${API_BASE_URL}/products/category/${searchCategory}`;
+            } else {
+                queryURL = `${API_BASE_URL}/products`;
+            }
 
             try {
                 const response = await fetch(queryURL);
@@ -44,14 +51,16 @@ export default function Products() {
             }
         }
         fetchProducts();
-    }, [searchCategory]);
+    }, [searchCategory, searchQuery]);
 
     let productPageContent;
 
     if (loading) {
         productPageContent = (
             <>
-                <p className="visually-hidden" role="status">Loading Products</p>
+                <p className="visually-hidden" role="status">
+                    Loading Products
+                </p>
                 <ul className="product-browse-panel">
                     {Array.from({ length: 10 }).map((_, index) => (
                         <li key={index} className="product-instance">
@@ -77,17 +86,27 @@ export default function Products() {
         );
     }
 
+    let searchedTitle
+
+    if(searchQuery) {
+        searchedTitle = `Results for "${searchQuery}"`
+    } else if (searchCategory) {
+        searchedTitle = "Products: " + searchCategory 
+    } else {
+        searchedTitle = "Products"
+    }
+
     return (
         <>
-        <div className="product-page-header">
-            <h1 className="page-title">
-                {searchCategory ? `Products: ${searchCategory}` : "Products"}
-            </h1>
+            <div className="product-page-header">
+                <h1 className="page-title">
+                    {searchedTitle}
+                </h1>
 
-            <button className="sort-product-btn products-help-btn">Sort</button>
-            <button className="filter-products-btn products-help-btn">Filter</button>
-        </div>
-            
+                <button className="sort-product-btn products-help-btn">Sort</button>
+                <button className="filter-products-btn products-help-btn">Filter</button>
+            </div>
+
             {productPageContent}
         </>
     );
