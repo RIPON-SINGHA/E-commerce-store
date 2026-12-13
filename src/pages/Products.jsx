@@ -12,7 +12,8 @@ export default function Products() {
 
     const searchCategory = searchParams.get("category");
     const searchQuery = searchParams.get("search");
-
+    console.log(searchCategory)
+    
     useEffect(() => {
         async function fetchProducts() {
             setLoading(true);

@@ -22,7 +22,7 @@ function App() {
                     <Route path="login" element={<Login />} />
                     <Route path="orders" element={<Orders />} />
                     <Route path="order-success" element={<OrderSuccess />} />
-                    <Route path="product/:id" element={<ProductDetails />} />
+                    <Route path="products/:productId" element={<ProductDetails />} />
                     <Route path="products" element={<Products />} />
                     <Route path="wishlist" element={<Wishlist />} />
                     <Route path="*" element={<PageNotFound />} />

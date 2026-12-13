@@ -5,6 +5,7 @@ import logo from "../assets/site-logo+name.svg";
 import loginAvatar from "../assets/login-avatar.svg";
 import { useState } from "react";
 import CatNav from "../components/CatNav.jsx";
+
 function Header() {
     const [inputText, setInputText] = useState("");
     const navigate = useNavigate();
