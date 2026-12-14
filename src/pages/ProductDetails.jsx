@@ -2,6 +2,8 @@ import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import { API_BASE_URL } from "../utils/api.js";
 import ShopSection from "../components/ShopSection.jsx";
+import ReviewSection from "../components/ReviewSection.jsx";
+import ShopSectionSkeleton from "../components/ShopSectionSkeleton.jsx";
 
 export default function ProductDetails() {
     const { productId } = useParams();
@@ -37,5 +39,10 @@ export default function ProductDetails() {
     if (error) return <p>{error}</p>;
     if (!product) return null;
 
-    return <ShopSection prod={product} />;
+    return (
+        <>
+            <ShopSection prod={product} />
+            <ReviewSection review={product.reviews} rating={product.rating} />
+        </>
+    );
 }
